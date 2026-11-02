@@ -1,0 +1,18 @@
+{
+  "name": "java-lsp",
+  "description": "Java language server (Eclipse JDT.LS) with Lombok support: diagnostics after every edit, plus go-to-definition, find-references and call hierarchy. Port of Anthropic's jdtls-lsp plugin from claude-plugins-official.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Wojciech Wlekliński"
+  },
+  "license": "Apache-2.0",
+  "lspServers": {
+    "jdtls": {
+      "command": "jdtls",
+      "extensionToLanguage": {
+        ".java": "java"
+      },
+      "startupTimeout": 120000
+    }
+  }
+}
