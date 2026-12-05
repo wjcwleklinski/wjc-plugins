@@ -1,0 +1,8 @@
+{
+  "name": "java-developer",
+  "description": "Java guidelines for domain-driven design, hexagonal architecture and clean code, plus code review and security review skills",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wojciech Wlekliński"
+  }
+}

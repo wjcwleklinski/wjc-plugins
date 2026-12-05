@@ -1,57 +1,50 @@
 # wjc-plugins
 
-Personal Claude Code plugins for Java/Spring Boot backend work. Everything works on the local
-checkout: no MCP server, issue tracker or Git hosting access is needed, and nothing here commits or
-posts anywhere. The marketplace has two plugins: `backend-developer` and `java-lsp`.
+Personal Claude Code plugins: Java development and a lightweight spec workflow. Everything works on
+the local checkout: no MCP server, issue tracker or Git hosting access is needed, and nothing here
+commits or posts anywhere. The marketplace has two plugins: `java-developer` and `spec`.
 
 ```
 .claude-plugin/marketplace.json        marketplace "wjc-plugins"
-plugins/backend-developer/             guidelines, review skills and agents (see its README)
-  skills/                              10: general, aggregates, REST, exceptions, JPA, javadoc, create-migration,
-                                       quick-review, service-audit, debt-ledger
-  agents/                              code-review-backend, debug-backend, security-review-backend, test-runner
-plugins/java-lsp/                      JDT.LS + Lombok (see its README)
-THIRD_PARTY_NOTICES.md                 notices for ponytail (MIT) and claude-plugins-official (Apache-2.0)
+plugins/java-developer/                guidelines and review skills (see its README)
+  skills/                              5: clean-code, domain-driven-design, hexagonal-architecture,
+                                       java-code-review, java-security-review
+plugins/spec/                          spec workflow for any language (see its README)
+  skills/                              5: principles, design, tasks, apply, check
 ```
 
-## backend-developer
+## java-developer
 
-- **Guidelines:** five skills load by themselves when Claude works on matching files (`*.java`,
-  `*Entity.java`, `*Controller.java`, `*Exception.java`, `*Repository.java`, …).
-- **Commands:**
-  - `/create-migration <description>` scaffolds an idempotent, backward-compatible Flyway migration
-    and refuses to rename or drop in one release (expand-and-contract).
-  - `/javadoc-guidelines` before asking for Javadoc.
-  - `/quick-review`, `/service-audit` and `/debt-ledger` review a change, audit a service, and list
-    deferred work. They run only when you type them.
-- **Agents:** `code-review-backend`, `debug-backend` and `security-review-backend` review, debug and
-  security-review a change; `test-runner` compiles a Maven or Gradle project and runs only the named
-  tests. Ask for them by name ("review my branch with code-review-backend", "use test-runner on
-  ~/Projects/ticTacToe, <TestClass>").
+- **Guidelines:** Claude loads `clean-code` when it writes or changes Java, `domain-driven-design`
+  when it works on domain logic, and `hexagonal-architecture` when it adds a feature or decides
+  where code goes. To be sure one is used, type it or name it in the project's CLAUDE.md.
+- **Reviews:** `/java-code-review [scope]` and `/java-security-review [scope | service]` review
+  uncommitted changes, the branch, a commit or paths in a separate context and report numbered
+  findings in chat. They change no code.
 
-Details: [plugins/backend-developer/README.md](plugins/backend-developer/README.md).
+Details: [plugins/java-developer/README.md](plugins/java-developer/README.md).
 
-## java-lsp
+## spec
 
-Eclipse JDT.LS for `.java` files: diagnostics after every edit, plus definition, references and call
-hierarchy through Lombok code. It needs a JDT.LS download; see [plugins/java-lsp/README.md](plugins/java-lsp/README.md).
+Design first, then tasks, then build one checkpoint at a time, then check against the design. Each
+change gets `specs/NNN-slug/design.md` and `tasks.md`; `specs/PRINCIPLES.md` holds project-wide
+rules and grows over time. Commands: `/spec:principles`, `/spec:design`, `/spec:tasks`,
+`/spec:apply`, `/spec:check`. It works in any language, so install it once for all projects
+(`/plugin install spec@wjc-plugins`). Details: [plugins/spec/README.md](plugins/spec/README.md).
 
 ## Loading the plugins
 
 Try one for a session, straight from disk (edits apply on the next start):
 
 ```bash
-claude --plugin-dir ~/Projects/wjc-plugins/plugins/backend-developer
+claude --plugin-dir ~/Projects/wjc-plugins/plugins/java-developer
 ```
 
-Install it in a Spring Boot project (the guidelines load for every `*.java` file and assume Spring
-Boot, so per project rather than everywhere):
+Install it:
 
 ```
 /plugin marketplace add ~/Projects/wjc-plugins
-```
-```bash
-cd ~/Projects/<project> && claude plugin install backend-developer@wjc-plugins --scope project
+/plugin install java-developer@wjc-plugins
 ```
 
 An installed plugin is copied into Claude Code's plugin cache, so edits in this repo do nothing until
@@ -61,13 +54,3 @@ you update it:
 2. Run `claude plugin validate plugins/<plugin>`.
 3. Run `claude plugin update <plugin>@wjc-plugins`.
 4. Run `/reload-plugins`.
-
-## Credits
-
-- `quick-review`, `service-audit`, `debt-ledger` and their four-part finding format are adapted from
-  [ponytail](https://github.com/DietrichGebert/ponytail) (MIT).
-- `java-lsp` is a port of `jdtls-lsp` from
-  [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (Apache-2.0).
-
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Its copyright line for ponytail still needs
-checking against the original LICENSE file before anything is published.

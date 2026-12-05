@@ -1,8 +1,0 @@
-{
-  "name": "backend-developer",
-  "description": "Java/Spring Boot backend guidelines (domain model, REST, exceptions, JPA, Javadoc), Flyway migrations, quick-review, service-audit and debt-ledger skills, and code-review, debug, security-review and Maven/Gradle test-runner agents",
-  "version": "2.1.0",
-  "author": {
-    "name": "Wojciech Wlekliński"
-  }
-}

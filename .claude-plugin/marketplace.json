@@ -1,20 +1,20 @@
 {
   "name": "wjc-plugins",
-  "description": "Personal Claude Code plugins for Java/Spring Boot backend work",
+  "description": "Personal Claude Code plugins: Java development and a lightweight spec workflow",
   "owner": {
     "name": "Wojciech Wlekliński"
   },
   "plugins": [
     {
-      "name": "backend-developer",
-      "description": "Java/Spring Boot backend guidelines (domain model, REST, exceptions, JPA, Javadoc), Flyway migrations, quick-review, service-audit and debt-ledger skills, and code-review, debug, security-review and Maven/Gradle test-runner agents",
-      "source": "./plugins/backend-developer",
+      "name": "java-developer",
+      "description": "Java guidelines for domain-driven design, hexagonal architecture and clean code, plus code review and security review skills",
+      "source": "./plugins/java-developer",
       "category": "development"
     },
     {
-      "name": "java-lsp",
-      "description": "Eclipse JDT.LS with Lombok for Claude Code: diagnostics after each edit and code navigation. Port of Anthropic's jdtls-lsp; needs a local JDT.LS download.",
-      "source": "./plugins/java-lsp",
+      "name": "spec",
+      "description": "Lightweight spec workflow for any project: interview into design.md, break it into tasks.md, build one checkpoint at a time, check the result against the design, and grow a PRINCIPLES.md of project-wide rules. Never commits.",
+      "source": "./plugins/spec",
       "category": "development"
     }
   ]

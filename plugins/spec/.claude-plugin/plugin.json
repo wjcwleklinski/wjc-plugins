@@ -1,0 +1,8 @@
+{
+  "name": "spec",
+  "description": "Lightweight spec workflow for any project: interview into design.md, break it into tasks.md, build one checkpoint at a time, check the result against the design, and grow a PRINCIPLES.md of project-wide rules. Never commits.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Wojciech Wlekliński"
+  }
+}
